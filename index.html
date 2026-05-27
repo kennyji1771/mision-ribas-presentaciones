@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Misión Ribas · Evaluación Educativa | Presentación Oficial</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f1f5f9 0%, #e6edf4 100%);
+            color: #0a2a3b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* contenedor principal estilo "presentación" */
+        .presentation-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* secciones con animación suave */
+        section {
+            margin-bottom: 3.5rem;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* retrasos progresivos */
+        section:nth-child(1) { animation-delay: 0.05s; }
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.15s; }
+        section:nth-child(4) { animation-delay: 0.2s; }
+        section:nth-child(5) { animation-delay: 0.25s; }
+        section:nth-child(6) { animation-delay: 0.3s; }
+        section:nth-child(7) { animation-delay: 0.35s; }
+        section:nth-child(8) { animation-delay: 0.4s; }
+
+        /* card genérica */
+        .card {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.02);
+            padding: 1.8rem 2rem;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 40px -14px rgba(0,0,0,0.15);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0a2a3b 0%, #144d5e 100%);
+            color: white;
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.2);
+            border: none;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(120deg, #FFD966, #FFB347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+        .hero h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            opacity: 0.95;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 1rem auto 0;
+            opacity: 0.85;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(120deg, #0f3b5c, #1f6e8c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .section-title i {
+            color: #e67e22;
+            margin-right: 0.6rem;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #e67e22;
+        }
+
+        .badge {
+            background: #e67e2210;
+            color: #b45f1b;
+            font-weight: 600;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-block;
+            border: 1px solid #e67e2230;
+        }
+
+        .grid-3, .grid-4, .grid-2 {
+            display: grid;
+            gap: 1.8rem;
+        }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .grid-4 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+        .phase-card, .dim-card, .info-card {
+            border-left: 5px solid #e67e22;
+        }
+        .dim-card {
+            border-left: 5px solid;
+        }
+        .dim-card:nth-child(1) { border-left-color: #2c7da0; }
+        .dim-card:nth-child(2) { border-left-color: #2a9d8f; }
+        .dim-card:nth-child(3) { border-left-color: #e9c46a; }
+        .dim-card:nth-child(4) { border-left-color: #e76f51; }
+
+        .icon-large {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #e67e22;
+        }
+        .list-styled {
+            list-style: none;
+            padding-left: 0;
+        }
+        .list-styled li {
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .list-styled li i {
+            color: #e67e22;
+            width: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .strategy-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .strategy-tag {
+            background: #eef2f8;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: #1e4a6b;
+        }
+        .strategy-tag i {
+            margin-right: 6px;
+            font-size: 0.8rem;
+        }
+
+        .notice-block {
+            background: #fef7e0;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-top: 1.2rem;
+            border: 1px solid #ffe0a3;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, #cbd5e1, transparent);
+        }
+
+        .footer-quote {
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2rem;
+            background: #ffffffcc;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid white;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero h2 { font-size: 1.4rem; }
+            .section-title { font-size: 1.5rem; }
+            .card { padding: 1.2rem; }
+            .presentation-container { padding: 1rem; }
+        }
+
+        .highlight-number {
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: #0f3b5c;
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 60px;
+            color: white;
+            margin-right: 0.5rem;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-container">
+    
+    <!-- HERO SECCIÓN -->
+    <section>
+        <div class="hero">
+            <i class="fas fa-chalkboard-user" style="font-size: 3rem; opacity: 0.9; margin-bottom: 0.5rem; display: inline-block;"></i>
+            <h1>MISIÓN RIBAS</h1>
+            <h2>La Evaluación Educativa</h2>
+            <p>Proceso integral, continuo y humanista · Valoramos al vencedor en sus dimensiones del <strong>ser, hacer, convivir y conocer</strong></p>
+        </div>
+    </section>
+
+    <!-- CONCEPTO GENERAL Y ENFOQUE -->
+    <section>
+        <div class="card">
+            <div class="section-title"><i class="fas fa-brain"></i> Filosofía evaluativa</div>
+            <p style="font-size: 1.05rem; margin-bottom: 1rem;">La evaluación en la Misión Ribas trasciende la simple calificación. Se concibe como un proceso <strong>profundamente humano, continuo, integral, cooperativo, constante y consciente</strong>, reconociendo los ritmos y desarrollos de cada participante como persona única y cambiante, en congruencia con el enfoque filosófico de país establecido en la <strong>Constitución de la República Bolivariana de Venezuela</strong>.</p>
+            <div class="flex-between" style="margin-top: 0.8rem;">
+                <span class="badge"><i class="fas fa-check-circle"></i> Valora competencias</span>
+                <span class="badge"><i class="fas fa-hand-sparkles"></i> Valores y participación</span>
+                <span class="badge"><i class="fas fa-people-arrows"></i> Aplicación en comunidad</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASES DE EVALUACIÓN: EXPLORATORIA, FORMATIVA, SUMATIVA -->
+    <section>
+        <div class="section-title"><i class="fas fa-chart-line"></i> Fases de la evaluación</div>
+        <div class="grid-3">
+            <div class="card phase-card">
+                <i class="fas fa-search icon-large"></i>
+                <h3>🔍 Exploratoria</h3>
+                <p><strong>Antes de iniciar</strong> un contenido. Detecta saberes previos, habilidades, fortalezas y debilidades.</p>
+                <p class="badge" style="margin-top: 0.7rem;">Adaptación de la planificación</p>
+            </div>
+            <div class="card phase-card">
+                <i class="fas fa-chart-simple icon-large"></i>
+                <h3>📈 Formativa</h3>
+                <p>Monitoreo constante, retroalimentación constructiva y ajuste de estrategias. Guía el proceso para <strong>vencedor y facilitador</strong>.</p>
+                <p class="badge" style="margin-top: 0.7rem;">A tiempo real · Mejora continua</p>
+            </div>
+            <div class="card phase-card">
+                <i class="fas fa-certificate icon-large"></i>
+                <h3>🏆 Sumativa</h3>
+                <p>Al final de un período (tema, trimestre, año). Certifica resultados y asigna calificación global del desempeño.</p>
+                <p class="badge" style="margin-top: 0.7rem;">Juicio de valor + nota</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAS 4 DIMENSIONES: SER, HACER, CONVIVIR, CONOCER -->
+    <section>
+        <div class="section-title"><i class="fas fa-user-circle"></i> Dimensiones del desarrollo</div>
+        <div class="grid-4">
+            <div class="card dim-card">
+                <i class="fas fa-heart" style="font-size: 2rem; color:#2c7da0;"></i>
+                <h3 style="margin: 0.5rem 0;">Ser</h3>
+                <p><strong>Cualitativa ·</strong> Valores, ética, responsabilidad, respeto, compromiso y autocrítica.</p>
+                <small>Honestidad, responsabilidad, respeto por opiniones ajenas.</small>
+            </div>
+            <div class="card dim-card">
+                <i class="fas fa-tools" style="font-size: 2rem; color:#2a9d8f;"></i>
+                <h3 style="margin: 0.5rem 0;">Hacer</h3>
+                <p><strong>Cualitativa ·</strong> Aplicación práctica, habilidades, procedimientos, resolución de problemas.</p>
+                <small>Proyectos, trabajos de campo, maquetas, experimentos.</small>
+            </div>
+            <div class="card dim-card">
+                <i class="fas fa-handshake" style="font-size: 2rem; color:#e9c46a;"></i>
+                <h3 style="margin: 0.5rem 0;">Convivir</h3>
+                <p><strong>Cualitativa ·</strong> Habilidades sociales, trabajo en equipo, solidaridad, resolución pacífica.</p>
+                <small>Debates, escucha activa, respeto a normas, ambiente positivo.</small>
+            </div>
+            <div class="card dim-card">
+                <i class="fas fa-graduation-cap" style="font-size: 2rem; color:#e76f51;"></i>
+                <h3 style="margin: 0.5rem 0;">Conocer</h3>
+                <p><strong>Cuantitativa (01 al 20)</strong> · Contenidos y saberes disciplinares.</p>
+                <div style="margin-top: 8px;"><span class="badge" style="background:#e76f5110;">📘 Ribas Integral: <strong>13 puntos</strong> mín.</span> <span class="badge" style="background:#e76f5110;">🔧 Ribas Técnica: <strong>15 puntos</strong> mín.</span></div>
+            </div>
+        </div>
+        <div class="notice-block" style="margin-top: 1rem;">
+            <i class="fas fa-info-circle"></i> <strong>Nota clave:</strong> Las dimensiones <strong>Ser, Hacer y Convivir</strong> se evalúan de forma <strong>CUALITATIVA</strong>; no se asigna una evaluación cuantitativa. La dimensión <strong>Conocer</strong> es cuantitativa (1 al 20). 
+        </div>
+    </section>
+
+    <!-- INSTRUMENTO + ESTRATEGIAS METODOLÓGICAS -->
+    <section>
+        <div class="grid-2">
+            <div class="card">
+                <i class="fas fa-clipboard-list icon-large"></i>
+                <h3>📌 Instrumento principal</h3>
+                <p><strong>Registro Descriptivo</strong> — Individual por cada vencedor. Los facilitadores registran avances, debilidades y fortalezas de manera continua.</p>
+                <hr style="margin: 1rem 0;">
+                <i class="fas fa-people-arrows"></i> <em>Permite seguimiento personalizado y humano.</em>
+            </div>
+            <div class="card">
+                <i class="fas fa-lightbulb icon-large"></i>
+                <h3>🛠️ Estrategias metodológicas de evaluación</h3>
+                <div class="strategy-grid">
+                    <span class="strategy-tag"><i class="fas fa-eye"></i> Observación</span>
+                    <span class="strategy-tag"><i class="fas fa-comments"></i> Entrevistas</span>
+                    <span class="strategy-tag"><i class="fas fa-chalkboard"></i> Exposiciones</span>
+                    <span class="strategy-tag"><i class="fas fa-file-alt"></i> Fichas</span>
+                    <span class="strategy-tag"><i class="fas fa-chart-simple"></i> Infografías</span>
+                    <span class="strategy-tag"><i class="fas fa-table"></i> Cuadros comparativos</span>
+                    <span class="strategy-tag"><i class="fas fa-project-diagram"></i> Esquemas</span>
+                    <span class="strategy-tag"><i class="fas fa-microphone-alt"></i> Debates</span>
+                    <span class="strategy-tag"><i class="fas fa-cloud-rain"></i> Lluvias de ideas</span>
+                    <span class="strategy-tag"><i class="fas fa-folder-open"></i> Portafolio</span>
+                    <span class="strategy-tag"><i class="fas fa-book"></i> Bitácora</span>
+                    <span class="strategy-tag"><i class="fas fa-tasks"></i> Análisis de trabajos independientes</span>
+                    <span class="strategy-tag"><i class="fas fa-map"></i> Mapas mentales, conceptuales y araña</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTAS DE INTERÉS / ASPECTOS ADMINISTRATIVOS -->
+    <section>
+        <div class="section-title"><i class="fas fa-folder-tree"></i> Lineamientos operativos</div>
+        <div class="card">
+            <div class="grid-2" style="gap: 1.5rem;">
+                <div>
+                    <h3><i class="fas fa-envelope-open-text"></i> Entrega documental</h3>
+                    <ul class="list-styled">
+                        <li><i class="fas fa-building"></i> Coordinador del plantel → Prof. <strong>Virginia Hernández</strong></li>
+                        <li><i class="fas fa-map-pin"></i> Sede Misión Ribas Capital: Edif. Pacífico, Av. San Martín, frente Jefatura de San Juan.</li>
+                        <li><i class="fas fa-folder"></i> En <strong>carpeta de manila</strong>.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3><i class="fas fa-calendar-week"></i> Periodicidad del facilitador</h3>
+                    <ul class="list-styled">
+                        <li><i class="fas fa-chart-simple"></i> Los <strong>5 primeros días de cada mes</strong> consignar: resumen de actuación del vencedor + <strong>4 planificaciones semanales</strong>.</li>
+                        <li><i class="fas fa-chalkboard-user"></i> Corte de notas mensual junto a planificaciones. Las hojas deben estar firmadas por cada vencedor.</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> <strong>Si no se pasa a Coordinación Académica Estadal</strong> el corte y planificación, los avances no se toman en cuenta.</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="flex-between">
+                <span><i class="fas fa-school"></i> <strong>Supervisiones:</strong> Se retomarán supervisiones de los ambientes Ribas para el correcto funcionamiento pedagógico.</span>
+                <span><i class="fas fa-stamp"></i> Evaluación mensual con firma de vencedores obligatoria.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCUMENTACIÓN FINAL (SEMESTRES, CDCE, COORDINACIÓN) -->
+    <section>
+        <div class="section-title"><i class="fas fa-archive"></i> Cierre del proceso académico</div>
+        <div class="grid-2">
+            <div class="card">
+                <i class="fas fa-box-archive icon-large"></i>
+                <h3>📑 Expedientes semestrales</h3>
+                <p>Al finalizar cada semestre educativo, se entregan los expedientes a la <strong>estructura parroquial</strong>.</p>
+                <ul class="list-styled">
+                    <li><i class="fas fa-check-circle"></i> Revisión por el <strong>Académico Parroquial</strong> → levanta acta.</li>
+                    <li><i class="fas fa-building-user"></i> Luego contacta al <strong>CDCE</strong> (Centro de Desarrollo de la Calidad Educativa) para su revisión y acta correspondiente.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-forward-step icon-large"></i>
+                <h3>📌 Último semestre</h3>
+                <p>Los expedientes, después de la debida revisión, se remiten a la <strong>Coordinación Estadal</strong>.</p>
+                <div class="notice-block" style="margin-top: 1rem; background:#eef2ff;">
+                    <i class="fas fa-gavel"></i> Es obligatorio seguir el flujo: Parroquial → CDCE → Estadal para la validez oficial.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REFUERZO: RESUMEN DE EVALUACIÓN CUALI/CUANTI -->
+    <section>
+        <div class="card" style="background: linear-gradient(115deg, #ffffff 0%, #f9fbfd 100%);">
+            <div class="flex-between" style="align-items: center;">
+                <div>
+                    <i class="fas fa-balance-scale" style="font-size: 2rem; color:#144d5e;"></i>
+                    <h3 style="margin-top: 0.2rem;">Resumen del modelo evaluativo</h3>
+                    <p><strong>Cualitativa:</strong> Ser, Hacer, Convivir (valores, destrezas, convivencia) · <strong>Cuantitativa (1-20):</strong> Conocer.<br>
+                    Nota mínima: Ribas Integral 13 pts / Ribas Técnica 15 pts.</p>
+                </div>
+                <i class="fas fa-chalkboard-user" style="font-size: 3rem; opacity: 0.2; position: relative; right: 0;"></i>
+            </div>
+            <div class="badge" style="background:#0f3b5c; color:white; margin-top: 0.8rem;"><i class="fas-regular fa-message"></i> “Enseñar no es transmitir conocimientos, sino crear las posibilidades de su construcción”</div>
+        </div>
+    </section>
+
+    <!-- CITA COMPLETA PAULO FREIRE + AGRADECIMIENTO -->
+    <section>
+        <div class="footer-quote">
+            <i class="fas fa-quote-left" style="font-size: 2rem; opacity: 0.3; margin-right: 0.5rem;"></i>
+            <p style="font-weight: 500;">“Enseñar no es transmitir conocimientos, sino crear las posibilidades de su construcción, quien enseña, aprende al enseñar y quién aprende, enseña a aprender.”</p>
+            <p style="margin-top: 1rem;">— <strong>Paulo Freire</strong></p>
+            <hr style="margin: 1rem auto; width: 60px; height: 2px; background: #e67e22;">
+            <p style="font-size: 0.9rem;"><i class="fas fa-heart" style="color:#e67e22;"></i> Gracias por su atención · Misión Ribas, formación con compromiso social</p>
+        </div>
+    </section>
+
+    <!-- small footer con datos de contacto -->
+    <div style="text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #5b6e8c;">
+        <i class="fas fa-print"></i> Documento basado en lineamientos oficiales · Evaluación humanista y continua · Misión Ribas 2025
+    </div>
+</div>
+</body>
+</html>
